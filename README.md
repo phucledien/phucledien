@@ -3,7 +3,7 @@
   <img src="./assets/profile.svg" alt="Le Dien Phuc (@phucledien), iOS and macOS developer, in love with Swift. GitHub activity: contributions, streak, stars, repositories, followers and a contribution heatmap for the past year." width="100%">
 </picture>
 
-### Featured projects
+## Projects
 
 <!-- projects:start -->
 ### Active development
@@ -26,8 +26,8 @@
 - **[saigon-town](https://github.com/phucledien/saigon-town)** — Open shops and bargain in a fictional Sài Gòn. <sub>CSS</sub>
 <!-- projects:end -->
 
-<sub>Pinned repositories, refreshed daily · [all repositories](https://github.com/phucledien?tab=repositories)</sub>
+<sub>Refreshed daily · [all repositories](https://github.com/phucledien?tab=repositories)</sub>
 
-### Connect
+## Connect
 
 <a href="https://x.com/phucledien"><img src="./assets/connect-x.svg" alt="X @phucledien" height="36"></a>&nbsp;<a href="https://www.linkedin.com/in/phucledien"><img src="./assets/connect-linkedin.svg" alt="LinkedIn phucledien" height="36"></a>&nbsp;<a href="https://www.threads.net/@phucledien"><img src="./assets/connect-threads.svg" alt="Threads @phucledien" height="36"></a>
