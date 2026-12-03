@@ -11,8 +11,36 @@
     "phucledien/skills": "Agent skills: game prototypes and design bibles from a game idea.",
     "phucledien/switch-localize-skill": "A localization workflow for dialogue, fonts, menus and image text.",
     "phucledien/happy-hacking-keystroke": "Custom keystroke sounds for your Mac.",
-    "phucledien/saigon-town": "Open shops and bargain in a fictional Sài Gòn."
+    "phucledien/saigon-town": "Open shops and bargain in a fictional Sài Gòn.",
+    "phucledien/ghost-ball": "Isometric football survival: six strikers, animated abilities and arenas with terrain that changes the play."
   },
+  "projects": [
+    {
+      "status": "Active development",
+      "repos": [
+        "phucledien/vung",
+        "phucledien/ticket-loop",
+        "phucledien/skills"
+      ]
+    },
+    {
+      "status": "Experimental",
+      "repos": [
+        "phucledien/vibe-pad",
+        "phucledien/switch-localize-skill",
+        "phucledien/ghost-ball"
+      ]
+    },
+    {
+      "status": "Done",
+      "repos": [
+        "consolelabs/hidden",
+        "phucledien/PocketFlow-Swift",
+        "phucledien/happy-hacking-keystroke",
+        "phucledien/saigon-town"
+      ]
+    }
+  ],
   "connect": [
     {
       "id": "x",
