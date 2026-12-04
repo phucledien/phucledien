@@ -38,13 +38,27 @@ do {
   cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (cursor);
 
-// Featured = the repositories pinned on the GitHub profile, in pinned order.
-const featured = ((await gql(
-  "query($login:String!){ user(login:$login){ pinnedItems(first:6, types:REPOSITORY){ nodes{ ... on Repository{ name nameWithOwner url description stargazerCount isPrivate primaryLanguage{name color} } } } } }",
-  { login: cfg.login },
-)).user.pinnedItems.nodes as any[])
-  .filter((r) => !r.isPrivate)
-  .map((r) => ({ ...r, name: cfg.names?.[r.nameWithOwner] ?? r.name, description: cfg.descriptions[r.nameWithOwner] ?? r.description }));
+// Projects = the hand-picked list in profile.config.json, grouped by status. Not tied to pins.
+const projectRefs: string[] = cfg.projects.flatMap((s: any) => s.repos);
+const dupes = projectRefs.filter((r, i) => projectRefs.indexOf(r) !== i);
+if (dupes.length) throw new Error("listed under two statuses: " + dupes.join(", "));
+const projectData: any = projectRefs.length
+  ? await gql(
+      "query{ " + projectRefs.map((ref, i) => {
+        const [owner, name] = ref.split("/");
+        return "r" + i + ": repository(owner:" + JSON.stringify(owner) + ", name:" + JSON.stringify(name) + "){ name nameWithOwner url description stargazerCount isPrivate primaryLanguage{name color} }";
+      }).join(" ") + " }",
+    )
+  : {};
+const sections: { status: string; repos: any[] }[] = cfg.projects.map((s: any) => ({
+  status: s.status,
+  repos: s.repos.map((ref: string) => {
+    const r = projectData["r" + projectRefs.indexOf(ref)];
+    // A private repository would publish its name and description on a public profile, and link to a 404.
+    if (r.isPrivate) throw new Error(ref + " is private; remove it from profile.config.json");
+    return { ...r, name: cfg.names?.[ref] ?? r.name, description: cfg.descriptions?.[ref] ?? r.description };
+  }),
+}));
 
 const days: { date: string; count: number; level: number }[] = userData.contributionsCollection.contributionCalendar.weeks
   .flatMap((w: any) => w.contributionDays)
@@ -261,9 +275,9 @@ for (const c of cfg.connect) writeFileSync("assets/connect-" + c.id + ".svg", bu
 const row = (r: any) => {
   const desc = r.description ?? "";
   const meta = [r.primaryLanguage?.name, r.stargazerCount ? "★ " + fmt(r.stargazerCount) : ""].filter(Boolean).join(" · ");
-  return "- **[" + r.name + "](" + r.url + ")** — " + desc + (meta ? " <sub>" + meta + "</sub>" : "");
+  return "- **[" + r.name + "](" + r.url + ")**" + (desc ? " — " + desc : "") + (meta ? " <sub>" + meta + "</sub>" : "");
 };
-const table = featured.map(row).join("\n");
+const table = sections.filter((s) => s.repos.length).map((s) => "### " + s.status + "\n\n" + s.repos.map(row).join("\n")).join("\n\n");
 const readme = readFileSync("README.md", "utf8");
-writeFileSync("README.md", readme.replace(/<!-- projects:start -->[\s\S]*<!-- projects:end -->/, "<!-- projects:start -->\n" + table + "\n<!-- projects:end -->"));
-console.log("featured:", featured.map((r) => r.name).join(", "));
+writeFileSync("README.md", readme.replace(/<!-- projects:start -->[\s\S]*<!-- projects:end -->/, () => "<!-- projects:start -->\n" + table + "\n<!-- projects:end -->"));
+console.log(sections.map((s) => s.status + ": " + s.repos.map((r) => r.name).join(", ")).join("\n"));
