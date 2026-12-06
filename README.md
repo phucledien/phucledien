@@ -9,7 +9,7 @@
 ### Active development
 
 - **[vung](https://github.com/phucledien/vung)** — Agent-native Swift verification framework: executable models, independent laws, and precise evidence. <sub>Swift · ★ 1</sub>
-- **[ticket-loop](https://github.com/phucledien/ticket-loop)** — Agent ticket loop: agents build from a ticket board, a fresh agent reviews each PR, a script merges what they settle. <sub>Shell</sub>
+- **[foreman](https://github.com/phucledien/foreman)** — Agent ticket loop: agents build from a ticket board, a fresh agent reviews each PR, a script merges what they settle. <sub>Shell · ★ 2</sub>
 - **[skills](https://github.com/phucledien/skills)** — Agent skills: game prototypes and design bibles from a game idea. <sub>JavaScript · ★ 1</sub>
 
 ### Experimental
