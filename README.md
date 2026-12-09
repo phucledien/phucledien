@@ -14,7 +14,7 @@
 
 ### Experimental
 
-- **[vibe-pad](https://github.com/phucledien/vibe-pad)** — Play your coding agents like a video game: drive the Herdr app with a DualShock 4 and talk to agents with on-device Whisper. <sub>Objective-C · ★ 6</sub>
+- **[vibe-pad](https://github.com/phucledien/vibe-pad)** — Play your coding agents like a video game: drive the Herdr app with a DualShock 4 and talk to agents with on-device Whisper. <sub>Objective-C · ★ 5</sub>
 - **[switch-localize-skill](https://github.com/phucledien/switch-localize-skill)** — A localization workflow for dialogue, fonts, menus and image text. <sub>Python · ★ 2</sub>
 - **[ghost-ball](https://github.com/phucledien/ghost-ball)** — Isometric football survival: six strikers, animated abilities and arenas with terrain that changes the play. <sub>JavaScript · ★ 1</sub>
 
